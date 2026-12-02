@@ -17,9 +17,9 @@ Multi-label classification of **12 knee pathologies** (ACL, MCL, Medial/Lateral 
 | Model | Holdout Macro AUROC (95% CI) | Macro PR-AUC | Calibrated F1 | Brier |
 |---|---|---|---|---|
 | ResNet50 (Week 5, 5-fold CV reference) | 0.684 ± 0.009 (fold mean ± std; `validity_kfold_summary.csv`) | 0.389 | 0.424 | 0.148 |
-| ResNet50 (Week 6 holdout retrain) | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
-| DenseNet121 | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
-| **Soft-Voting Ensemble** | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
+| ResNet50 (Week 6 holdout retrain) | 0.756 (0.742–0.771) | 0.458 | 0.350 | 0.163 |
+| DenseNet121 | 0.767 (0.753–0.781) | 0.487 | 0.376 | 0.161 |
+| **Soft-Voting Ensemble** | 0.768 (0.754–0.782) | 0.483 | 0.360 | 0.162 |
 
 Per-pathology Week 5 numbers (e.g. ACL AUROC 0.88, MCL 0.85) are in `outputs/metrics/validity_metrics_table.csv`.
 

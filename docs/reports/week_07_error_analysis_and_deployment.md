@@ -10,12 +10,19 @@
 - For the ensemble, each model's heatmap for the chosen class is computed separately and then averaged and re-normalised. The overlay therefore shows where *both* backbones look.
 - The grid picks true-positive slices with the highest probability for four distinct pathologies, so one figure covers several anatomical findings.
 
-Output: `outputs/figures/gradcam_clinical_grid.png`. [PENDING RTX 5070 RUN: final figure from DenseNet121 + holdout ResNet50]
+Output: `outputs/figures/gradcam_clinical_grid.png` (DenseNet121 + holdout ResNet50 on RTX 5070). It shows Effusion (p=0.80), Medial OA (0.71), Medial Meniscus (0.71) and PF OA (0.66), all true positives.
 
 ## 2. Error Analysis: Hard Negatives
 | # | Study (suffix) | False-positive class | p | Threshold | BCE loss | True positives in study |
 |---|---|---|---|---|---|---|
-| 1–6 | [PENDING RTX 5070 RUN] | | | | | |
+| 1 | …97798803 | Effusion | 0.76 | 0.45 | 1.41 | ACL, Medial Meniscus, Medial OA, PF OA |
+| 2 | …97798803 (adjacent slice) | Effusion | 0.75 | 0.45 | 1.40 | ACL, Medial Meniscus, Medial OA, PF OA |
+| 3 | …37531019 | Effusion | 0.73 | 0.45 | 1.31 | ACL, Medial Meniscus |
+| 4 | …85010886 | Effusion | 0.71 | 0.45 | 1.25 | Medial Meniscus, Medial OA |
+| 5 | …96248845 | Effusion | 0.71 | 0.45 | 1.25 | Medial Meniscus, Medial OA, Synovitis |
+| 6 | …23161699 | Medial OA | 0.70 | 0.40 | 1.22 | Medial Meniscus |
+
+**RTX 5070 result:** 5 of the 6 worst false alarms are Effusion, all in knees with other internal damage, which confirms the co-morbidity pattern below.
 
 Source: `outputs/metrics/hard_negative_errors.csv`, `outputs/figures/hard_negative_errors.png`.
 

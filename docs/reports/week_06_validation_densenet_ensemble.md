@@ -48,18 +48,18 @@ Both checkpoints have therefore **seen most of the holdout studies**, so their h
 
 | Model | Macro AUROC (95% CI) | Macro PR-AUC | Calibrated F1 | Brier ↓ | ECE ↓ |
 |---|---|---|---|---|---|
-| ResNet50 (holdout retrain) | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
-| DenseNet121 | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
-| **Soft-Voting Ensemble** | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] | [PENDING RTX 5070 RUN] |
+| ResNet50 (holdout retrain) | 0.756 (0.742–0.771) | 0.458 | 0.350 | 0.163 | 0.160 |
+| DenseNet121 | 0.767 (0.753–0.781) | 0.487 | 0.376 | 0.161 | 0.160 |
+| **Soft-Voting Ensemble** | 0.768 (0.754–0.782) | 0.483 | 0.360 | 0.162 | 0.163 |
 
 Source: `outputs/metrics/ablation_ensemble_metrics.csv` (rows where `Pathology == "MACRO"`). Per-pathology AUROC: `outputs/figures/ablation_comparison.png`. Reliability diagram: `outputs/figures/ablation_calibration.png`. Gold-vs-pseudo breakdown: `outputs/metrics/ablation_gold_vs_pseudo.csv`.
 
 *Calibrated F1 uses the per-class thresholds from the Week 5 `validity_metrics_table.csv`, which were fit outside this holdout, so the holdout is never used to choose thresholds.*
 
-### Interpretation Guide (fill in after the run)
-- **Did the ensemble beat both single models?** Compare the ensemble's Macro AUROC CI with ResNet50's. Overlapping CIs mean the gain is not significant at this sample size. [PENDING RTX 5070 RUN]
-- **Where does DenseNet121 help?** Look for pathologies where DenseNet121 AUROC > ResNet50 AUROC, such as small structures (menisci, Baker's cyst). [PENDING RTX 5070 RUN]
-- **Calibration:** Averaging probabilities usually lowers Brier/ECE. Confirm on `ablation_calibration.png`. [PENDING RTX 5070 RUN]
+### Interpretation
+- **Did the ensemble beat both single models?** Compare the ensemble's Macro AUROC CI with ResNet50's. Overlapping CIs mean the gain is not significant at this sample size. **Result:** the ensemble adds only +0.001 over DenseNet121 and all three CIs overlap, so the gain is not significant.
+- **Where does DenseNet121 help?** Look for pathologies where DenseNet121 AUROC > ResNet50 AUROC, such as small structures (menisci, Baker's cyst). **Result:** DenseNet121 is higher on all 12 pathologies, with the largest gains on PF OA (+0.025), Lateral OA (+0.021), ACL (+0.017) and Fracture (+0.014).
+- **Calibration:** Averaging probabilities usually lowers Brier/ECE. Confirm on `ablation_calibration.png`. **Result:** no improvement (ECE ≈ 0.16 for all three). Focal loss squeezes predictions into roughly 0.18–0.70, so the Week 5 thresholds transfer badly (Baker's cyst F1 0.06, Fracture F1 0.00). Temperature scaling and re-fitted thresholds are the next step.
 
 ## Reproduction Commands (Windows RTX 5070)
 ```powershell
