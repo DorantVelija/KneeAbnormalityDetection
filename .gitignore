@@ -1,4 +1,27 @@
-data/archive/test_series
-data/archive/train_series
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
 venv/
+.idea/
+.vscode/
+.DS_Store
+**/.DS_Store
+
+# Raw dataset (download via Kaggle — see README). Never committed.
+data/
+
+# Model weights: kept locally on each machine, never pushed (GitHub 100MB limit)
+*.pth
+
+# Large OOF prediction dumps
+outputs/metrics/*.npz
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Temporary / local experiment scratch
+*.tmp
+*.log
