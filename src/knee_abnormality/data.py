@@ -136,6 +136,33 @@ def _center_out_order(n: int) -> list[int]:
     return order
 
 
+def filter_series_by_plane(
+    study_to_series: dict[str, dict[str, list[str]]],
+    series_meta_df: pd.DataFrame | None,
+    plane: str | None,
+) -> dict[str, dict[str, list[str]]]:
+    """Restrict each study's series to a single Anatomical_Plane (Sagittal/Coronal/Axial).
+
+    Used for the plane-restricted input ablation: a study with no series in the requested
+    plane is dropped (empty dict), which DiagnosticKneeDataset already treats as "no slices".
+    """
+    if plane is None or series_meta_df is None or series_meta_df.empty:
+        return study_to_series
+
+    plane_series = set(
+        series_meta_df.loc[
+            series_meta_df["Anatomical_Plane"] == plane, "SeriesInstanceUID"
+        ].astype(str)
+    )
+
+    filtered: dict[str, dict[str, list[str]]] = {}
+    for uid, series_dict in study_to_series.items():
+        kept = {s: paths for s, paths in series_dict.items() if s in plane_series}
+        if kept:
+            filtered[uid] = kept
+    return filtered
+
+
 def select_study_slices(
     uid: str,
     study_to_series: dict[str, dict[str, list[str]]],
