@@ -21,8 +21,13 @@ from .models import create_model, load_checkpoint
 
 # Preference order per architecture. Holdout-trained weights come first because they are
 # the only ones guaranteed not to have seen the GroupShuffleSplit(42) holdout studies.
+# plane_ablation_resnet50_axial.pth (Week 8) is listed first: on the identical holdout it
+# beat best_resnet50_holdout.pth on every macro metric (0.775 vs 0.756 AUROC). It was trained
+# on Axial-only input, so it expects Axial series slices specifically, not the mixed-plane
+# sampling the other checkpoints assume.
 CHECKPOINT_CANDIDATES: dict[str, list[str]] = {
     "resnet50": [
+        "plane_ablation_resnet50_axial.pth",
         "best_resnet50_holdout.pth",
         "best_resnet50_model.pth",
         "best_kfold_resnet50.pth",
