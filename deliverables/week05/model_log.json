@@ -1,0 +1,22 @@
+{
+  "experimental_question": "Does the trained ResNet50 (Axial-plane input) model provide a statistically and practically meaningful improvement over a non-AI prevalence baseline, evaluated on the identical held-out test set with identical criteria?",
+  "hypothesis_h1": "The AI model's Macro AUROC 95% CI will not overlap with the non-AI baseline's Macro AUROC 95% CI (i.e. the improvement is statistically significant, not sampling noise).",
+  "architecture": "ResNet50 (torchvision, ImageNet-pretrained backbone)",
+  "checkpoint_file": "plane_ablation_resnet50_axial.pth",
+  "checkpoint_training_input": "Axial-plane series only, 5 central slices/study, 4 epochs, FocalLoss, AdamW",
+  "inference_input": "Axial-plane series only (same as training), 5 central slices/study",
+  "pooling": "mean (slice -> study level)",
+  "fixed_decision_threshold_both_methods": 0.5,
+  "device": "mps",
+  "split": "GroupShuffleSplit(test_size=0.2, random_state=42) -- identical to Weeks 6/7/8",
+  "n_train_studies": 3524,
+  "n_val_studies_total": 881,
+  "n_val_studies_with_axial_series": 881,
+  "n_val_studies_missing_axial_series": 0,
+  "inference_wall_time_seconds": 26.69,
+  "inference_images_per_second": 165.04,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 42,
+  "decision_ai_provides_measurable_value": true,
+  "total_script_wall_time_seconds": 53.19
+}

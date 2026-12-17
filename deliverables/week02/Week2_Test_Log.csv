@@ -1,0 +1,5 @@
+Test ID,Description,Expected Result,Actual Result,Pass/Fail
+T1-normal,"Normal study (synth_study_010) with 3 series, central_slices=5","Included exactly once, contributing min(5, available)=5 slices, no error","Contributed 5 slices, no error raised",PASS
+T2-missing-data,Study with a label row but 0 series/slices on disk (synth_missing_01),"Contributes 0 slices, pipeline does not crash","Contributed 0 slices, no exception raised",PASS
+T3-duplicate-data,Label CSV contains synth_study_003 twice (export glitch simulation),BUG if not de-duplicated: contributes 10 slices (2x); FIXED after drop_duplicates(): contributes 5 slices,Without de-dup: 10 slices. With de-dup: 5 slices.,PASS
+T4-edge-sparse,"Study with only 1 slice total across all series (synth_edge_sparse_01), central_slices=5","Contributes exactly 1 slice (fewer than requested), no padding, no crash","Contributed 1 slice(s), no exception raised",PASS

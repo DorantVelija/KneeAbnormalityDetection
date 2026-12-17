@@ -1,0 +1,3 @@
+Method,Macro_AUROC,Macro_PR_AUC,Default_F1,Brier,AUROC_CI95_Low,AUROC_CI95_High
+AI Model,0.7752,0.5013,0.3356,0.1513,0.7607,0.7896
+Non-AI Baseline,0.5,0.2306,0.0567,0.1578,0.5,0.5

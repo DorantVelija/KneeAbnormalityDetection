@@ -1,0 +1,7 @@
+Test ID,Case,Input,Expected,Actual,Pass/Fail
+T1-normal-zip,Normal,.zip of real study 216599146542 (4 series),"HTTP 200, 12 ranked probabilities, Grad-CAM overlay for the top pathology","HTTP 200, top=Effusion (0.5197), 5 slices used",PASS
+T2-normal-slice,Normal,Single real .jpeg MRI slice from the same study,"HTTP 200, 12 ranked probabilities","HTTP 200, top=PF OA (0.5177)",PASS
+T3-empty-upload,Invalid/Exceptional,0-byte file,"HTTP 400, rejected before any model call","HTTP 400, {'detail': 'Empty upload.'}",PASS
+T4-corrupt-upload,Invalid/Exceptional,Plain-text file renamed to .jpg,"HTTP 400, 'No decodable MRI image found'","HTTP 400, {'detail': 'No decodable MRI image found in upload.'}",PASS
+T5-invalid-zip,Invalid/Exceptional,Text file renamed to .zip,"HTTP 400, 'Invalid .zip archive.'","HTTP 400, {'detail': 'Invalid .zip archive.'}",PASS
+T6-health-check,Normal,"GET /health, no file","HTTP 200, at least 1 checkpoint loaded","HTTP 200, loaded={'resnet50': 'plane_ablation_resnet50_axial.pth'}",PASS

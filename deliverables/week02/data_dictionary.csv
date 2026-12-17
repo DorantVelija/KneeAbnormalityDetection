@@ -1,0 +1,24 @@
+table,field,type,description
+studies,study_uid,TEXT (PK),Synthetic stand-in for the real StudyInstanceUID; one row per patient study.
+studies,label_source,TEXT,"'gold' = radiologist-labelled, 'pseudo' = LLM-pseudo-labelled (mirrors the real 58-gold / 4,347-pseudo split)."
+labels,study_uid,"TEXT (PK, FK->studies)",Links a label row to exactly one study.
+labels,ACL,INTEGER (0/1),Binary ground truth for the 'ACL' pathology.
+labels,MCL,INTEGER (0/1),Binary ground truth for the 'MCL' pathology.
+labels,Medial Meniscus,INTEGER (0/1),Binary ground truth for the 'Medial Meniscus' pathology.
+labels,Lateral Meniscus,INTEGER (0/1),Binary ground truth for the 'Lateral Meniscus' pathology.
+labels,Medial OA,INTEGER (0/1),Binary ground truth for the 'Medial OA' pathology.
+labels,Lateral OA,INTEGER (0/1),Binary ground truth for the 'Lateral OA' pathology.
+labels,PF OA,INTEGER (0/1),Binary ground truth for the 'PF OA' pathology.
+labels,Effusion,INTEGER (0/1),Binary ground truth for the 'Effusion' pathology.
+labels,Synovitis,INTEGER (0/1),Binary ground truth for the 'Synovitis' pathology.
+labels,Baker's,INTEGER (0/1),Binary ground truth for the 'Baker's' pathology.
+labels,Contusion,INTEGER (0/1),Binary ground truth for the 'Contusion' pathology.
+labels,Fracture,INTEGER (0/1),Binary ground truth for the 'Fracture' pathology.
+series,series_uid,TEXT (PK),Synthetic stand-in for the real SeriesInstanceUID; one row per imaging series.
+series,study_uid,TEXT (FK->studies),Which study this imaging series belongs to.
+series,anatomical_plane,TEXT,"One of Sagittal / Coronal / Axial, same field used by the real plane-input ablation (Week 8)."
+series,fluid_sensitive,INTEGER (0/1),Whether this series is a fluid-sensitive sequence (prioritized by the real sampler).
+series,fat_suppression,INTEGER (0/1),Whether fat suppression was applied to this series.
+slices,slice_path,TEXT (PK),Path to one synthetic placeholder JPEG slice image.
+slices,series_uid,TEXT (FK->series),Which imaging series this slice belongs to.
+slices,slice_index,INTEGER,"Position of this slice within its series (0-indexed, on-disk sort order)."

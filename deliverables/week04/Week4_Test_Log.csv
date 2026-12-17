@@ -1,0 +1,11 @@
+Test ID,Category,Input,Expected,Pass/Fail
+T1-normal-data,Data pipeline,Normal synthetic study,"Included once, correct slice count","PASS (Week 2, re-verified Week 3)"
+T2-missing-data,Data pipeline,Study with 0 slices on disk,"0 slices contributed, no crash",PASS (Week 2)
+T3-duplicate-data,Data pipeline,Duplicated StudyInstanceUID row,No longer double-counted (fixed Week 3),PASS (Week 3 fix verified)
+T4-edge-sparse,Data pipeline,Study with exactly 1 slice,"1 slice contributed, no crash",PASS (Week 2)
+T5-normal-api,API,Real .zip MRI series,"HTTP 200, 12 ranked probabilities",PASS (Week 3)
+T6-invalid-api,API,Empty / corrupt / bad-zip uploads,HTTP 400 with specific message,"PASS (Week 3, 3/3)"
+T7-metric-perfect,Evaluation code (new),Synthetic perfectly-separated labels/probs,evaluate_multilabel() reports AUROC = 1.0000,PASS (got 1.0000)
+T8-metric-chance,Evaluation code (new),Synthetic constant (uninformative) probs,evaluate_multilabel() reports AUROC = 0.5000,PASS (got 0.5000)
+T9-metric-worst,Evaluation code (new),Synthetic perfectly-backwards-ranked probs,evaluate_multilabel() reports AUROC = 0.0000,PASS (got 0.0000)
+T10-response-time,Performance (new),5 real /predict calls (real .zip series),Sub-second steady-state response time,PASS (steady-state mean 110.9 ms; first-call warmup 504.0 ms)

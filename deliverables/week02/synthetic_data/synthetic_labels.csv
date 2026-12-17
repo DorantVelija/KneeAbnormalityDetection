@@ -1,0 +1,24 @@
+StudyInstanceUID,label_source,ACL,MCL,Medial Meniscus,Lateral Meniscus,Medial OA,Lateral OA,PF OA,Effusion,Synovitis,Baker's,Contusion,Fracture
+synth_study_001,gold,0,0,1,1,1,0,0,1,1,0,0,0
+synth_study_002,pseudo,0,0,0,0,0,0,0,1,0,0,0,0
+synth_study_003,pseudo,1,0,1,0,1,0,1,0,0,1,0,1
+synth_study_004,pseudo,0,1,0,0,0,0,0,0,1,0,0,0
+synth_study_005,pseudo,0,0,0,0,0,1,0,1,0,0,0,0
+synth_study_006,pseudo,1,0,1,0,0,0,0,0,0,0,0,0
+synth_study_007,pseudo,0,0,0,1,0,1,1,0,1,1,0,0
+synth_study_008,gold,0,0,1,0,0,0,1,1,0,1,0,0
+synth_study_009,pseudo,0,0,0,0,1,0,0,1,0,0,0,0
+synth_study_010,pseudo,0,1,1,0,0,0,1,0,0,0,1,0
+synth_study_011,pseudo,0,0,1,0,0,0,0,1,0,1,0,0
+synth_study_012,pseudo,0,0,0,0,1,0,1,1,0,0,0,0
+synth_study_013,pseudo,0,0,1,0,0,0,0,0,0,0,0,0
+synth_study_014,pseudo,0,0,1,0,1,0,1,1,0,0,0,0
+synth_study_015,gold,0,0,0,0,1,0,0,0,0,0,1,0
+synth_study_016,pseudo,1,0,1,0,0,1,1,1,0,0,0,0
+synth_study_017,pseudo,0,0,0,1,0,0,0,0,0,0,0,0
+synth_study_018,pseudo,0,0,0,0,0,0,0,1,0,0,0,0
+synth_study_019,pseudo,0,0,0,1,0,0,0,1,0,0,0,0
+synth_study_020,pseudo,0,0,0,0,0,0,0,0,0,1,0,0
+synth_missing_01,pseudo,0,0,1,0,0,0,0,0,0,0,0,0
+synth_edge_sparse_01,pseudo,1,0,0,0,0,0,1,0,1,0,0,0
+synth_study_003,pseudo,1,0,1,0,1,0,1,0,0,1,0,1

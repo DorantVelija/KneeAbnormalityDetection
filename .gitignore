@@ -12,8 +12,10 @@ venv/
 # Raw dataset (download via Kaggle — see README). Never committed.
 data/
 
-# Model weights: kept locally on each machine, never pushed (GitHub 100MB limit)
-*.pth
+# Checkpoints folder: kept locally on each machine, never pushed (GitHub 100MB limit).
+# Whole folder, not just *.pth, so stray non-model files dropped in here by accident
+# (e.g. a personal document) never get swept into a commit.
+outputs/checkpoints/
 
 # Large OOF prediction dumps
 outputs/metrics/*.npz

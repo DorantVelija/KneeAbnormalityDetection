@@ -1,0 +1,6 @@
+Checkpoint,Macro_AUROC,AUROC_CI95,Source
+"Week 5: ResNet50, 5-fold CV (2 epochs)",0.6841,±0.009 (fold std),validity_kfold_summary.csv
+Week 6: ResNet50 holdout retrain (4 epochs),0.7557,0.742–0.771,ablation_ensemble_metrics.csv
+Week 6: DenseNet121,0.7669,0.753–0.781,ablation_ensemble_metrics.csv
+Week 6: Soft-Voting Ensemble,0.7678,0.754–0.782,ablation_ensemble_metrics.csv
+"Week 8: ResNet50, Axial-only input (current demo)",0.775,"not yet computed (gap, see Limitations)",plane_input_ablation_macro.csv

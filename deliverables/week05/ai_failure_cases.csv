@@ -1,0 +1,9 @@
+StudyInstanceUID,False_Positive_Class,Predicted_Prob,BCE_Loss,True_Positives_In_Study
+6406248845,Effusion,0.7336,1.3228,"Medial Meniscus, Medial OA, Synovitis"
+8333354206,Medial Meniscus,0.7255,1.2928,"Medial OA, Lateral OA, PF OA, Effusion"
+9275254794,Medial Meniscus,0.7245,1.2891,"Lateral Meniscus, Effusion"
+9830673843,Effusion,0.6999,1.2035,Lateral Meniscus
+9392140219,Effusion,0.697,1.1941,"Medial Meniscus, Lateral Meniscus, Baker's, Contusion"
+1231739312,Effusion,0.6938,1.1836,Baker's
+3277761223,Effusion,0.689,1.168,"Lateral Meniscus, Baker's, Contusion"
+1722217415,Effusion,0.6882,1.1654,"Medial OA, Baker's"
