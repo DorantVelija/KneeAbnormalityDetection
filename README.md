@@ -23,15 +23,15 @@ knee-abnormality/
 │       ├── trainer.py       # Shared AMP training loop + 5-fold GroupKFold experiment runner
 │       ├── validation.py    # Zero-leakage splits, study-level pooling, nested-OOF thresholds, gold-vs-pseudo audit, plots
 │       ├── gradcam.py       # Architecture-agnostic Grad-CAM (ResNet50 & DenseNet121)
-│       └── inference.py     # Checkpoint discovery, soft-voting ensemble, thresholds, Grad-CAM overlays
+│       ├── inference.py     # Checkpoint discovery, soft-voting ensemble, thresholds, Grad-CAM overlays
+│       └── ablation.py      # Bootstrap CIs, OOF blending/alignment, ablation plotting (shared by benchmark scripts)
+├── tests/                             # pytest suite: data.py, models.py, inference.py, ablation.py, FastAPI endpoints
 ├── scripts/
 │   ├── check_data.py                  # Dataset integrity, class balance, and split-leakage verification
-│   ├── train_baseline.py              # Leak-free ResNet50 baseline (BCEWithLogitsLoss)
-│   ├── train_focal.py                 # Week 3: ResNet50 with Focal Loss + MRI spatial/contrast augmentations
-│   ├── run_gradcam.py                 # Week 4: Grad-CAM clinical overlay generator
+│   ├── train_baseline.py              # Leak-free ResNet50, config-driven (--loss bce|focal; focal adds MRI augmentation)
+│   ├── run_gradcam.py                 # Grad-CAM: `single` (one checkpoint, one slice) or `grid` (holdout-wide multi-pathology grid + hard-negative mining)
 │   ├── run_validation_suite.py        # Week 5: 5-Fold GroupKFold + nested-OOF calibration + gold subgroup audit
 │   ├── benchmark_densenet_ensemble.py # Week 6: DenseNet121 training + ResNet50 vs DenseNet121 vs Ensemble holdout ablation (--mode kfold for 5-fold OOF)
-│   ├── error_analysis_gradcam.py      # Week 7: 2x4 multi-pathology Grad-CAM grid + top-6 hard-negative mining
 │   └── predict.py                     # Single-study diagnosis or Kaggle test_series submission CSV
 ├── backend/
 │   └── app.py                         # FastAPI inference server (GET /health, POST /predict)
@@ -43,7 +43,8 @@ knee-abnormality/
 │   ├── figures/                       # ROC/PR curves, calibration diagrams, Grad-CAM overlays
 │   └── metrics/                       # Evaluation CSVs and saved .npz OOF predictions
 └── docs/
-    └── reports/                       # Weekly reports (Weeks 2–7) + FINAL_DEFENSE_SUMMARY.md
+    └── reports/                       # Weekly reports (Weeks 2–8) in Markdown + FINAL_DEFENSE_SUMMARY.md
+                                        # (.pptx/.docx/.pdf versions are generated locally on demand, not committed)
 ```
 
 ---
@@ -175,20 +176,40 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
    Optional 5-fold OOF variant: `python scripts/benchmark_densenet_ensemble.py --mode kfold --load-resnet-oof outputs/metrics/oof_resnet50.npz`
 4. **Run Week 7 Error Analysis (Grad-CAM grid + hard negatives):**
    ```bash
-   python scripts/error_analysis_gradcam.py
+   python scripts/run_gradcam.py grid
    ```
    Saves `outputs/figures/gradcam_clinical_grid.png`, `outputs/figures/hard_negative_errors.png`, `outputs/metrics/hard_negative_errors.csv`.
+5. **Run Week 9 Cross-Validation of the Plane-Input Winner (5-fold GroupKFold, Axial-only):**
+   ```bash
+   python scripts/run_validation_suite.py --arch resnet50 --plane Axial --epochs 4 --batch-size 64 --loss focal
+   ```
+   Re-validates the Week 8 single-holdout result (Axial-only ResNet50, AUROC 0.775 vs 0.756 for
+   all-planes) under proper leak-free 5-fold `GroupKFold` CV instead of one split, confirming the
+   win is stable across folds. Saves `outputs/checkpoints/best_kfold_resnet50_axial.pth`,
+   `outputs/metrics/oof_resnet50_axial.npz`, `validity_kfold_summary_resnet50_axial.csv`,
+   `validity_oof_metrics_resnet50_axial.csv`, `validity_gold_vs_pseudo_resnet50_axial.csv`, and
+   `outputs/figures/validity_kfold_stability_resnet50_axial.png` (+ ROC/PR + calibration plots).
+   Optionally repeat with `--plane` omitted (all-planes baseline) or `--arch densenet121` for a
+   like-for-like comparison.
 
 ### Run Locally (macOS or Windows) After Training
 
-- **Generate Grad-CAM clinical overlay:**
+- **Generate a single-slice Grad-CAM overlay:**
   ```bash
-  python scripts/run_gradcam.py --arch resnet50 --checkpoint outputs/checkpoints/best_kfold_resnet50.pth
+  python scripts/run_gradcam.py single --arch resnet50 --checkpoint outputs/checkpoints/best_kfold_resnet50.pth
   ```
 - **Run single-study inference or generate test submission CSV:**
   ```bash
   python scripts/predict.py --resnet-checkpoint outputs/checkpoints/best_resnet50_holdout.pth --densenet-checkpoint outputs/checkpoints/best_densenet121_model.pth
   ```
+- **Run the test suite:**
+  ```bash
+  pytest
+  ```
+  Covers MRI preprocessing (`data.py`), model forward-pass shapes (`models.py`), inference helpers
+  (`inference.py`), ablation/ensemble utilities (`ablation.py`), and the FastAPI endpoints
+  (`backend/app.py`). API tests that need a loaded checkpoint auto-skip on a clean checkout with no
+  `outputs/checkpoints/*.pth` present.
 
 ---
 

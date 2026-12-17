@@ -25,3 +25,10 @@ frontend/dist/
 # Temporary / local experiment scratch
 *.tmp
 *.log
+
+# Weekly report binaries: duplicate the Markdown reports already in docs/reports/ for the
+# same week. Keep documentation there strictly in Markdown; generate .pptx/.docx/.pdf
+# locally on demand instead of committing them.
+docs/reports/*.pptx
+docs/reports/*.docx
+docs/reports/*.pdf

@@ -261,6 +261,11 @@ class DiagnosticKneeDataset(Dataset):
         self.labels: list[np.ndarray] = []
         self.study_uids: list[str] = []
 
+        # A StudyInstanceUID that appears twice in `dataframe` (e.g. a CSV export glitch)
+        # would otherwise silently get double the slice weight in training/eval, since the
+        # loop below adds one dataset entry per row. Found via the Week 2 duplicate-data test.
+        dataframe = dataframe.drop_duplicates(subset=dataframe.columns[0], keep="first")
+
         priority_lookup = _build_series_priority_lookup(series_meta_df)
 
         for _, row in dataframe.iterrows():
